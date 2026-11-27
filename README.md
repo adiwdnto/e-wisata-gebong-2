@@ -4,16 +4,24 @@ Aplikasi wisata dengan dua aplikasi terpisah: React + Tailwind CSS untuk web, da
 
 ## Database
 
-Dump awal disimpan di `api/sql/initial.sql`. Impor dump tersebut ke MySQL database `ewisata_gebong_memarong`, lalu jalankan `api/sql/upgrade.sql` **satu kali** pada database yang sama. Upgrade mempertahankan tabel dan data awal, serta menambahkan kolom akun/konten, paket wisata, event budaya, ketersediaan pemandu, dan detail pemesanan/pembayaran manual.
+Gunakan satu dump final di `api/sql/final.sql`; dump ini sudah mencakup skema aplikasi, data contoh, dan akun demo. Buat database MySQL bernama `ewisata_gebong_memarong`, pilih database tersebut di phpMyAdmin, buka tab **Import**, lalu pilih `C:\laragon\www\e-wisata-gebong-main\api\sql\final.sql` dan impor **satu kali**. Tidak perlu menjalankan file upgrade terpisah.
 
-Skema dump awal dapat menjadi dasar direktori wisata dan pemesanan kunjungan/pemandu. Namun, belum ada struktur untuk paket dan event, konten deskriptif/foto, kredensial login, dan ketersediaan pemandu per tanggal. Pengguna lama di dump juga tidak memiliki email atau kata sandi; mereka tidak dapat masuk sampai akun ber-email dibuat. Admin dapat mengaktifkan akses pemandu yang sudah ada dari dashboard; pendaftar baru otomatis menjadi pengunjung.
+Akun demo lokal (semua memakai kata sandi `Demo123!`):
+
+| Peran | Email |
+| --- | --- |
+| Admin | `admin@demo.gebong.local` |
+| Pemandu | `pemandu@demo.gebong.local` |
+| Pengunjung | `pengunjung@demo.gebong.local` |
+
+Akun dan kata sandi ini hanya untuk demo lokal. Ganti atau hapus sebelum aplikasi dipublikasikan.
 
 ## Persiapan API
 
 Buka terminal pertama di `api/`:
 
 ```powershell
-cd C:\laragon\www\e-wisata-gebong\api
+cd C:\laragon\www\e-wisata-gebong-main\api
 npm install
 Copy-Item .env.example .env
 ```
@@ -24,10 +32,9 @@ Isi pengaturan MySQL di `api/.env`, kemudian buat nilai rahasia JWT acak minimal
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-Salin hasilnya ke `JWT_SECRET`. Buat admin pertama dengan menambahkan `ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` (minimal 8 karakter) ke `.env`, lalu jalankan:
+Salin hasilnya ke `JWT_SECRET`, lalu jalankan API:
 
 ```powershell
-npm run create-admin
 npm run dev
 ```
 
@@ -38,7 +45,7 @@ API berjalan di `http://localhost:4000`. Pemeriksaan koneksi tersedia di `http:/
 Buka terminal kedua di `web-app/`:
 
 ```powershell
-cd C:\laragon\www\e-wisata-gebong\web-app
+cd C:\laragon\www\e-wisata-gebong-main\web-app
 npm install
 Copy-Item .env.example .env
 npm run dev
